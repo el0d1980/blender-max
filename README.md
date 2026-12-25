@@ -2,8 +2,10 @@
 <h1 align="center">Blender Max</h1>
 <h3 align="center">For Max users, in Blender.</h3>
 <p align="center">A familiar interface. Blender’s tools and possibilities.</p>
-<p align="center"><strong>Version 0.8.5</strong> · Blender 5.0–5.2 target range · GPL-3.0-or-later</p>
-<p align="center"><a href="https://neom315.github.io/blender-max/">Website</a> · <a href="https://neom315.github.io/blender-max/blender_max-0.8.5.zip">Download 0.8.5</a> · <a href="#installation">Install</a> · <a href="#quick-start">Quick start</a> · <a href="#faq">FAQ</a> · <a href="https://buy.stripe.com/bJe8wO1GJfF05hu3U62Ry00">Donate ♥</a></p>
+<p align="center"><strong>Version 0.8.6</strong> · Blender 5.0–5.3 target range · GPL-3.0-or-later</p>
+<p align="center"><a href="https://neom315.github.io/blender-max/">Upstream website</a> · <a href="https://github.com/el0d1980/blender-max/raw/main/blender_max-0.8.6.zip">Download 0.8.6</a> · <a href="#installation">Install</a> · <a href="#quick-start">Quick start</a> · <a href="#faq">FAQ</a> · <a href="https://buy.stripe.com/bJe8wO1GJfF05hu3U62Ry00">Donate ♥</a></p>
+
+This fork of [neom315/blender-max](https://github.com/neom315/blender-max) adds Blender 5.3 support to MaxFlow 0.8.5. The extension ID stays `blender_max`, so installing this build updates any existing copy in the same extension repository.
 
 ![Blender Max — For Max users, in Blender](readme-hero.png)
 
@@ -61,13 +63,13 @@ Use familiar editor layouts while keeping Blender’s native material, shader an
 
 ## Installation
 
-1. [Download `blender_max-0.8.5.zip`](https://neom315.github.io/blender-max/blender_max-0.8.5.zip). Keep the archive zipped.
+1. [Download `blender_max-0.8.6.zip`](https://github.com/el0d1980/blender-max/raw/main/blender_max-0.8.6.zip). Keep the archive zipped.
 2. In Blender, open **Edit → Preferences → Get Extensions**.
 3. Open the menu at the top right and choose **Install from Disk**.
 4. Select the extension ZIP and enable it.
-5. Choose **MaxFlow** in the top bar: inside Blender the extension is called MaxFlow. Workspaces saved by older versions as **Blender Max** or **Blender Studio Max** are renamed when the file opens.
+5. Choose **MaxFlow** in the top bar. Workspaces saved by older versions as **Blender Max** or **Blender Studio Max** are renamed when the file opens.
 
-Use the extension ZIP above, rather than GitHub’s automatically generated source archive, to install the add-on.
+Blender needs the extension ZIP above. GitHub’s source archive includes the whole website and older releases.
 
 ## Switching workspaces
 
@@ -109,7 +111,7 @@ Yes. Use the top-bar switch to return to Blender’s interface and controls with
 
 ### Which Blender versions does it target?
 
-Blender 5.0–5.2.
+Blender 5.0–5.3. This fork was tested with Blender 5.3.1 on Windows.
 
 ### Is it available in my language?
 
@@ -125,16 +127,25 @@ Yes. Blender Max is free and distributed under GPL-3.0-or-later. If it saves you
 
 ## Downloads and project files
 
-- [Installable extension — version 0.8.5](https://neom315.github.io/blender-max/blender_max-0.8.5.zip)
-- [GitHub Releases](https://github.com/neom315/blender-max/releases)
+- [Installable extension — version 0.8.6](https://github.com/el0d1980/blender-max/raw/main/blender_max-0.8.6.zip)
+- [Upstream releases](https://github.com/neom315/blender-max/releases)
 - [Translations and translation guide](translations/)
-- [Interactive website and workflow showcase](https://neom315.github.io/blender-max/)
+- [Upstream website and workflow showcase](https://neom315.github.io/blender-max/)
 
-This repository currently hosts the public website and extension downloads. The extension’s Python sources are included in the installable ZIP.
+### Build and test
+
+The editable extension source is in [blender_max/](blender_max/). From the repository root, with Blender and Python 3 on your PATH, run
+
+```sh
+blender -b --factory-startup --command extension build --source-dir blender_max
+python tests/run.py blender_max-0.8.6.zip
+```
+
+Pass `--blender "/path/to/blender"` to the test runner to select a specific installation. The test validates and installs the ZIP into a temporary profile and checks parametric meshes and modifiers in background mode. It then opens a separate Blender window. It checks workspace switching, panel drawing, shortcut registration, box creation, a Chamfer modifier, viewport toggling and cleanup. It requires a graphical desktop and closes its own window on completion.
 
 ## Feedback
 
-[Open an issue](https://github.com/neom315/blender-max/issues) with your Blender version, operating system, steps to reproduce and a screenshot or recording when helpful.
+For bugs that also occur in the original extension, [open an upstream issue](https://github.com/neom315/blender-max/issues) with your Blender version, operating system and steps to reproduce.
 
 ## License and trademarks
 

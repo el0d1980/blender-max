@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Blender API differences between the supported versions (5.0 to 5.2).
+"""Blender API differences between the supported versions (5.0 to 5.3).
 
 Each name is the operator and properties to use on the running Blender, chosen by what
 Blender actually provides rather than by version number.

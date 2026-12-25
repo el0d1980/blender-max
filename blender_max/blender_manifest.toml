@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+id = "blender_max"
+version = "0.8.5"
+name = "MaxFlow"
+tagline = "A 3ds Max-style workspace, Command Panel and quad menus"
+maintainer = "neom315"
+type = "add-on"
+website = "https://neom315.github.io/blender-max/"
+tags = ["User Interface", "3D View"]
+blender_version_min = "5.0.0"
+blender_version_max = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 neom315"]
+
+[permissions]
+files = "Run chosen scripts, load a splash image and save Hold files"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc"]

@@ -1,0 +1,4 @@
+blender_max/*.blend binary
+blender_max/**/*.po text eol=lf
+blender_max/*.py text eol=lf
+blender_max/*.toml text eol=lf
